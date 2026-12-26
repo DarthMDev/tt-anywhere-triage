@@ -1,0 +1,26 @@
+{
+  "name": "tt-anywhere-triage",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "workspaces": [
+    "shared",
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "build:shared": "npm run build -w @tt-triage/shared",
+    "build": "npm run build -w @tt-triage/shared && npm run build -w @tt-triage/server && npm run build -w @tt-triage/client",
+    "dev": "npm run build -w @tt-triage/shared && concurrently -n server,client -c cyan,green \"npm run dev -w @tt-triage/server\" \"npm run dev -w @tt-triage/client\"",
+    "test": "npm run build -w @tt-triage/shared && npm test -w @tt-triage/server",
+    "typecheck": "npm run build -w @tt-triage/shared && npm run typecheck -w @tt-triage/server && npm run typecheck -w @tt-triage/client",
+    "db:generate": "npm run db:generate -w @tt-triage/server",
+    "db:migrate": "npm run db:migrate -w @tt-triage/server",
+    "db:push": "npm run db:push -w @tt-triage/server",
+    "seed": "npm run seed -w @tt-triage/server",
+    "seed:reset": "npm run seed:reset -w @tt-triage/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
